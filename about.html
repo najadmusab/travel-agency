@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Our Story — Lumière Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ─── ABOUT HERO ─── */
+.about-hero {
+  height: 65vh; min-height: 500px;
+  position: relative; display: flex; align-items: center;
+  overflow: hidden; padding-top: 80px;
+}
+.about-hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1800&q=85');
+  background-size: cover; background-position: center;
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from{transform:scale(1.04)} to{transform:scale(1.1)} }
+.about-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(5,8,16,0.85) 0%, rgba(5,8,16,0.5) 60%, rgba(5,8,16,0.6) 100%);
+}
+.about-hero-content {
+  position: relative; z-index: 2; padding: 0 80px; max-width: 800px;
+  opacity: 0; animation: fadeUp 1s 0.4s forwards;
+}
+.about-hero-content .eyebrow { color: var(--gold); }
+.about-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5.5rem); color: #fff;
+  font-weight: 700; line-height: 1.1; margin-bottom: 20px; margin-top: 16px;
+}
+.about-hero-title em { font-style: italic; color: var(--gold); }
+.about-hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; color: rgba(255,255,255,0.75); font-weight: 300; line-height: 1.7;
+}
+
+/* ─── STORY ─── */
+.story-section {
+  max-width: 1200px; margin: 0 auto; padding: 100px 60px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+}
+.story-img-block { position: relative; }
+.story-img-main {
+  width: 100%; height: 600px; object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.3);
+}
+.story-img-accent {
+  position: absolute; bottom: -30px; right: -30px;
+  width: 200px; height: 200px; object-fit: cover;
+  border-radius: 4px;
+  border: 6px solid var(--bg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.story-corner {
+  position: absolute; top: -16px; left: -16px;
+  width: 80px; height: 80px;
+  border-top: 2px solid var(--gold); border-left: 2px solid var(--gold);
+  opacity: 0.5;
+}
+.story-body {}
+.story-pull {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.5;
+  color: var(--text); font-style: italic; margin-bottom: 32px;
+  padding-left: 24px; border-left: 3px solid var(--gold);
+}
+.story-para {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; color: var(--text-dim); line-height: 1.9;
+  font-weight: 300; margin-bottom: 24px;
+}
+.story-sig {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; color: var(--gold); font-style: italic;
+  margin-top: 32px;
+}
+.story-sig small { display: block; font-size: 0.75rem; font-style: normal;
+  font-family: 'Jost', sans-serif; color: var(--text-dim); margin-top: 4px; letter-spacing: 0.1em; }
+
+/* ─── VALUES ─── */
+.values-section {
+  background: var(--section-alt); padding: 100px 60px; text-align: center;
+}
+.values-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+  margin-top: 70px; max-width: 1100px; margin-left: auto; margin-right: auto;
+}
+.value-card {
+  padding: 50px 30px;
+  background: var(--card-bg); border: 1px solid var(--border);
+  transition: all 0.4s; position: relative;
+}
+.value-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: 0.4s;
+}
+.value-card:hover::before { transform: scaleX(1); }
+.value-card:hover { transform: translateY(-4px); }
+.value-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; color: var(--gold); opacity: 0.2; line-height: 1;
+  margin-bottom: 16px; font-weight: 700;
+}
+.value-title {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem;
+  color: var(--text); margin-bottom: 12px;
+}
+.value-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.7; }
+
+/* ─── TEAM ─── */
+.team-section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; }
+.team-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; margin-top: 60px;
+}
+.team-card {
+  text-align: center; transition: transform 0.4s;
+}
+.team-card:hover { transform: translateY(-6px); }
+.team-photo {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 12px; margin-bottom: 20px;
+  transition: box-shadow 0.4s;
+}
+.team-card:hover .team-photo { box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+.team-name {
+  font-family: 'Playfair Display', serif; font-size: 1.05rem;
+  color: var(--text); margin-bottom: 4px;
+}
+.team-role { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; font-family: 'Jost', sans-serif; }
+
+/* ─── MILESTONES ─── */
+.milestones-section {
+  background: var(--section-alt); padding: 100px 60px;
+}
+.timeline { max-width: 800px; margin: 60px auto 0; position: relative; }
+.timeline::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 1px; background: var(--border); transform: translateX(-50%);
+}
+.timeline-item {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  margin-bottom: 60px; align-items: center;
+}
+.timeline-item:nth-child(even) .tl-content { order: 1; text-align: right; }
+.timeline-item:nth-child(even) .tl-year { order: 2; }
+.tl-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; color: var(--gold); font-weight: 700;
+  opacity: 0.4; text-align: center;
+}
+.tl-content {}
+.tl-title {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem;
+  color: var(--text); margin-bottom: 8px;
+}
+.tl-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ─── AWARDS ─── */
+.awards-section { padding: 80px 60px; text-align: center; overflow: hidden; }
+.awards-track {
+  display: flex; gap: 60px; align-items: center; justify-content: center;
+  flex-wrap: wrap; margin-top: 50px;
+}
+.award-item {
+  text-align: center; opacity: 0.5; transition: opacity 0.3s; cursor: default;
+}
+.award-item:hover { opacity: 1; }
+.award-icon { font-size: 2.5rem; margin-bottom: 8px; }
+.award-name { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-dim); font-family: 'Jost', sans-serif; }
+
+@media (max-width: 1024px) {
+  .story-section { grid-template-columns: 1fr; gap: 60px; padding: 60px 40px; }
+  .story-img-main { height: 400px; }
+  .story-img-accent { display: none; }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+  .values-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .about-hero-content { padding: 0 20px; }
+  .story-section { padding: 60px 20px; }
+  .values-section, .team-section, .milestones-section, .awards-section { padding: 60px 20px; }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+  .timeline::before { left: 20px; }
+  .timeline-item { grid-template-columns: 60px 1fr; gap: 20px; }
+  .timeline-item:nth-child(even) .tl-content { order: 2; text-align: left; }
+  .timeline-item:nth-child(even) .tl-year { order: 1; }
+  .tl-year { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">Lumière</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#destinations">Destinations</a></li>
+    <li><a href="index.html#experiences">Experiences</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle"><span class="theme-icon">☀️</span></button>
+    <a href="contact.html" class="btn-gold-sm">Book Now</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div class="about-hero-overlay"></div>
+  <div class="about-hero-content">
+    <div class="eyebrow">Est. 2009 — Paris, France</div>
+    <h1 class="about-hero-title">We Don't Sell<br/><em>Trips.</em> We<br/>Craft Legends.</h1>
+    <p class="about-hero-sub">Fifteen years of creating journeys so beautiful, our clients return year after year — and bring their children.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-img-block" data-aos="fade-right">
+    <div class="story-corner"></div>
+    <img class="story-img-main" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=85" alt="Story" loading="lazy"/>
+    <img class="story-img-accent" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=300&q=80" alt="Accent" loading="lazy"/>
+  </div>
+  <div class="story-body" data-aos="fade-left">
+    <div class="eyebrow">Our Story</div>
+    <h2 class="section-title" style="margin-bottom:32px">Born from a<br/><em>Love of Travel</em></h2>
+    <p class="story-pull">"I started Lumière because I was tired of coming home from holidays feeling cheated — cheated of the real place, the real experience, the real magic."</p>
+    <p class="story-para">Founded in 2009 by Isabelle Laurent after two decades working as a journalist in remote corners of the world, Lumière was built on a radical premise: that travel could be truly transformative if someone took the time to understand what each client actually needed — not what was profitable, not what was popular, but what would genuinely change them.</p>
+    <p class="story-para">From a single office on the Left Bank of Paris, we have grown to a team of 47 specialists working across 6 continents — each one a genuine expert in their region, most of them local to the destinations they recommend. We book fewer than 300 journeys per year. That is not a limitation. That is a choice.</p>
+    <div class="story-sig">Isabelle Laurent<small>Founder & Chief Travel Officer</small></div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="eyebrow" data-aos="fade-up" style="justify-content:center">What We Stand For</div>
+  <h2 class="section-title" data-aos="fade-up" data-aos-delay="100" style="text-align:center">Our Four<br/><em>Commitments</em></h2>
+  <div class="values-grid">
+    <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="value-num">01</div>
+      <div class="value-title">Radical Personalisation</div>
+      <div class="value-desc">Every itinerary is built from scratch. We never repurpose, never recycle, never compromise on what's right for you.</div>
+    </div>
+    <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="value-num">02</div>
+      <div class="value-title">Genuine Expertise</div>
+      <div class="value-desc">Our specialists have lived in or repeatedly visited their regions. We don't recommend anything we haven't personally experienced.</div>
+    </div>
+    <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="value-num">03</div>
+      <div class="value-title">Responsible Travel</div>
+      <div class="value-desc">We offset all carbon, partner exclusively with ethical operators, and funnel 5% of revenue into local conservation.</div>
+    </div>
+    <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="value-num">04</div>
+      <div class="value-title">Absolute Reliability</div>
+      <div class="value-desc">24/7 concierge support, no-questions-asked cancellation up to 30 days, and real humans who answer the phone.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="eyebrow" data-aos="fade-up">The People Behind the Journeys</div>
+  <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Meet Our<br/><em>Specialists</em></h2>
+  <div class="team-grid">
+    <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+      <img class="team-photo" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Isabelle" loading="lazy"/>
+      <div class="team-name">Isabelle Laurent</div>
+      <div class="team-role">Founder & CEO</div>
+    </div>
+    <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+      <img class="team-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Marcus" loading="lazy"/>
+      <div class="team-name">Marcus Osei</div>
+      <div class="team-role">Africa Specialist</div>
+    </div>
+    <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+      <img class="team-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Yuki" loading="lazy"/>
+      <div class="team-name">Yuki Tanaka</div>
+      <div class="team-role">Asia Pacific</div>
+    </div>
+    <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+      <img class="team-photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Rafael" loading="lazy"/>
+      <div class="team-name">Rafael Moreno</div>
+      <div class="team-role">Americas Expert</div>
+    </div>
+  </div>
+</section>
+
+<!-- MILESTONES -->
+<section class="milestones-section">
+  <div style="text-align:center">
+    <div class="eyebrow" data-aos="fade-up" style="justify-content:center">Our Journey</div>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100" style="text-align:center"><em>Fifteen</em> Years<br/>of Excellence</h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item" data-aos="fade-up">
+      <div class="tl-year">2009</div>
+      <div class="tl-content">
+        <div class="tl-title">The Beginning</div>
+        <div class="tl-desc">Isabelle opens Lumière from a single desk in Paris's 6th arrondissement. First client: a family trip to Morocco.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-aos="fade-up">
+      <div class="tl-content">
+        <div class="tl-title">Luxury Travel Award</div>
+        <div class="tl-desc">Recognised by Condé Nast Traveller as one of the world's 50 best travel agencies for the first time.</div>
+      </div>
+      <div class="tl-year">2014</div>
+    </div>
+    <div class="timeline-item" data-aos="fade-up">
+      <div class="tl-year">2018</div>
+      <div class="tl-content">
+        <div class="tl-title">1,000th Journey</div>
+        <div class="tl-desc">Celebrated our 1,000th bespoke itinerary — a private Antarctic expedition for a family of six.</div>
+      </div>
+    </div>
+    <div class="timeline-item" data-aos="fade-up">
+      <div class="tl-content">
+        <div class="tl-title">Carbon Neutral</div>
+        <div class="tl-desc">Became the first luxury travel agency to achieve verified carbon neutrality across all client journeys.</div>
+      </div>
+      <div class="tl-year">2022</div>
+    </div>
+    <div class="timeline-item" data-aos="fade-up">
+      <div class="tl-year">2025</div>
+      <div class="tl-content">
+        <div class="tl-title">Today</div>
+        <div class="tl-desc">12,400+ journeys crafted. 195 destinations. Team of 47. Still booking fewer than 300 trips a year by choice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards-section">
+  <div class="eyebrow" data-aos="fade-up" style="justify-content:center">Recognition</div>
+  <h2 class="section-title" data-aos="fade-up" data-aos-delay="100" style="text-align:center">Trusted by the<br/><em>World's Best</em></h2>
+  <div class="awards-track" data-aos="fade-up" data-aos-delay="200">
+    <div class="award-item"><div class="award-icon">🏆</div><div class="award-name">Condé Nast Traveller<br/>Top 50 Agency</div></div>
+    <div class="award-item"><div class="award-icon">⭐</div><div class="award-name">Travel + Leisure<br/>World's Best</div></div>
+    <div class="award-item"><div class="award-icon">🌿</div><div class="award-name">ASTA<br/>Verified Green</div></div>
+    <div class="award-item"><div class="award-icon">💎</div><div class="award-name">Virtuoso<br/>Five Star Member</div></div>
+    <div class="award-item"><div class="award-icon">🎖️</div><div class="award-name">Forbes Travel<br/>Guide Preferred</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:100px 60px; text-align:center; background:var(--section-alt)">
+  <div class="eyebrow" data-aos="fade-up" style="justify-content:center">Begin Your Journey</div>
+  <h2 class="section-title" data-aos="fade-up" data-aos-delay="100" style="text-align:center;margin:0 auto 20px;max-width:500px">
+    Ready to Travel<br/><em>Differently?</em>
+  </h2>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--text-dim);margin-bottom:40px" data-aos="fade-up" data-aos-delay="200">
+    Tell us your dream. We'll do the rest.
+  </p>
+  <a href="contact.html" class="btn-gold" data-aos="fade-up" data-aos-delay="300">Talk to a Specialist</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Lumière</div>
+      <p class="footer-desc">Crafting extraordinary journeys for discerning travellers since 2009.</p>
+      <div class="footer-social"><a href="#">ig</a><a href="#">fb</a><a href="#">tw</a></div>
+    </div>
+    <div class="footer-col"><h4>Destinations</h4><ul>
+      <li><a href="destination.html?id=maldives">Maldives</a></li>
+      <li><a href="destination.html?id=santorini">Santorini</a></li>
+      <li><a href="destination.html?id=kyoto">Kyoto</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Support</h4><ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lumière Travel. All rights reserved.</span>
+    <span>Crafted with passion ✦</span>
+  </div>
+</footer>
+
+<a href="contact.html" class="mobile-cta">Book Now</a>
+
+<script src="shared.js"></script>
+</body>
+</html>

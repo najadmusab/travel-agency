@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Destination — Lumière Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ─── HERO ─── */
+.dest-hero {
+  height: 75vh; min-height: 550px; position: relative;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.dest-hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+.dest-hero-bg.loaded { transform: scale(1); }
+.dest-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,8,16,0.9) 0%, rgba(5,8,16,0.3) 50%, rgba(5,8,16,0.15) 100%);
+}
+.dest-hero-content {
+  position: relative; z-index: 2; padding: 60px;
+  max-width: 900px;
+  opacity: 0; animation: fadeUp 1s 0.4s forwards;
+}
+.dest-hero-tag {
+  font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  font-family: 'Jost', sans-serif;
+  display: flex; align-items: center; gap: 10px;
+}
+.dest-hero-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+.dest-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 6.5rem); color: #fff;
+  font-weight: 700; line-height: 1; margin-bottom: 20px;
+}
+.dest-hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; color: rgba(255,255,255,0.75);
+  max-width: 550px; font-weight: 300;
+}
+.dest-hero-meta {
+  position: absolute; right: 60px; bottom: 60px; z-index: 2;
+  display: flex; gap: 24px; align-items: center;
+}
+.dest-meta-item { text-align: right; }
+.dest-meta-label {
+  font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: rgba(255,255,255,0.5); font-family: 'Jost', sans-serif;
+}
+.dest-meta-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--gold);
+}
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb {
+  padding: 20px 60px; display: flex; gap: 8px; align-items: center;
+  font-size: 0.75rem; color: var(--text-dim); border-bottom: 1px solid var(--border);
+}
+.breadcrumb a { color: var(--gold); }
+.breadcrumb span { color: var(--text-dim); }
+
+/* ─── CONTENT ─── */
+.dest-content { max-width: 1200px; margin: 0 auto; padding: 80px 60px; }
+.dest-layout { display: grid; grid-template-columns: 1fr 380px; gap: 80px; align-items: start; }
+.dest-main {}
+.dest-section-title {
+  font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text);
+  margin-bottom: 20px; font-weight: 600;
+}
+.dest-section-title em { font-style: italic; color: var(--gold); }
+.dest-body-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; color: var(--text-dim); line-height: 1.9;
+  font-weight: 300; margin-bottom: 40px;
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 60px;
+}
+.gallery-img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  border-radius: 10px; transition: transform 0.5s, box-shadow 0.5s;
+  cursor: pointer;
+}
+.gallery-img:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+.gallery-img:hover { transform: scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+
+/* Activities */
+.activities-list {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
+}
+.activity-tag {
+  border: 1px solid var(--border); padding: 8px 18px; border-radius: 30px;
+  font-size: 0.78rem; color: var(--text-dim); font-family: 'Jost', sans-serif;
+  transition: all 0.3s;
+}
+.activity-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+/* SIDEBAR */
+.dest-sidebar { position: sticky; top: 100px; }
+.booking-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 20px; padding: 36px; margin-bottom: 24px;
+  box-shadow: 0 20px 50px var(--shadow);
+}
+.booking-card-title {
+  font-family: 'Playfair Display', serif; font-size: 1.2rem;
+  color: var(--text); margin-bottom: 24px; font-weight: 600;
+}
+.booking-price {
+  margin-bottom: 28px;
+}
+.booking-price-from {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-dim); font-family: 'Jost', sans-serif;
+}
+.booking-price-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; color: var(--gold); line-height: 1;
+}
+.booking-price-unit { font-size: 0.9rem; color: var(--text-dim); }
+.booking-fields { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
+.booking-field label {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 6px; font-family: 'Jost', sans-serif;
+}
+.booking-field input, .booking-field select {
+  width: 100%; padding: 12px 14px;
+  background: var(--input-bg); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-family: 'Jost', sans-serif;
+  font-size: 0.85rem; outline: none; transition: border-color 0.3s;
+}
+.booking-field input:focus, .booking-field select:focus { border-color: var(--gold); }
+.booking-summary { margin-bottom: 20px; }
+.booking-line {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.82rem; color: var(--text-dim);
+}
+.booking-line:last-child { border-bottom: none; }
+.booking-line strong { color: var(--text); }
+.booking-total {
+  padding: 14px 0; display: flex; justify-content: space-between;
+  font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold);
+}
+
+/* Detail tiles */
+.detail-tiles {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 60px;
+}
+.detail-tile {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 18px;
+  transition: border-color 0.3s;
+}
+.detail-tile:hover { border-color: var(--gold-dim); }
+.detail-tile-icon { font-size: 1.4rem; margin-bottom: 8px; }
+.detail-tile-label {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-dim); font-family: 'Jost', sans-serif; margin-bottom: 4px;
+}
+.detail-tile-val { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+
+/* lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.92); display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox-img {
+  max-width: 90vw; max-height: 85vh; border-radius: 8px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+.lightbox-close {
+  position: absolute; top: 24px; right: 24px;
+  background: none; border: 1px solid rgba(255,255,255,0.3);
+  color: #fff; width: 44px; height: 44px; border-radius: 50%;
+  font-size: 1.2rem; cursor: pointer; transition: all 0.3s;
+}
+.lightbox-close:hover { background: var(--gold); border-color: var(--gold); color: #000; }
+
+/* Related */
+.related-section { padding: 80px 60px; background: var(--section-alt); }
+.related-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 40px; }
+.related-card {
+  border-radius: 12px; overflow: hidden; position: relative;
+  display: block; text-decoration: none;
+  transition: transform 0.4s;
+}
+.related-card:hover { transform: translateY(-6px); }
+.related-card img {
+  width: 100%; height: 220px; object-fit: cover;
+  transition: transform 0.5s;
+}
+.related-card:hover img { transform: scale(1.05); }
+.related-card-body {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px 18px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+}
+.related-card-name {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #fff;
+}
+.related-card-price { color: var(--gold); font-size: 0.8rem; }
+
+@media (max-width: 1024px) {
+  .dest-layout { grid-template-columns: 1fr; }
+  .dest-sidebar { position: static; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-img:first-child { grid-column: span 2; }
+  .related-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .dest-hero-content { padding: 24px 20px; }
+  .dest-hero-meta { right: 20px; bottom: 20px; gap: 12px; }
+  .breadcrumb { padding: 14px 20px; }
+  .dest-content { padding: 40px 20px; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-img:first-child { grid-column: span 1; aspect-ratio: 4/3; }
+  .related-section { padding: 60px 20px; }
+  .related-grid { grid-template-columns: 1fr; }
+  .detail-tiles { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">Lumière</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#destinations" class="active">Destinations</a></li>
+    <li><a href="index.html#experiences">Experiences</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle"><span class="theme-icon">☀️</span></button>
+    <a href="contact.html" class="btn-gold-sm">Book Now</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO (dynamic) -->
+<section class="dest-hero" id="destHero">
+  <div class="dest-hero-bg" id="heroBg"></div>
+  <div class="dest-hero-overlay"></div>
+  <div class="dest-hero-content" id="heroContent"></div>
+  <div class="dest-hero-meta" id="heroMeta"></div>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>›</span>
+  <a href="index.html#destinations">Destinations</a>
+  <span>›</span>
+  <span id="breadcrumbName">Loading…</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="dest-content">
+  <div class="dest-layout">
+    <div class="dest-main" id="destMain"></div>
+    <div class="dest-sidebar" id="destSidebar"></div>
+  </div>
+</div>
+
+<!-- RELATED -->
+<section class="related-section">
+  <div class="eyebrow" data-aos="fade-up">You May Also Love</div>
+  <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Similar <em>Destinations</em></h2>
+  <div class="related-grid" id="relatedGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Lumière</div>
+      <p class="footer-desc">Crafting extraordinary journeys for discerning travellers since 2009.</p>
+      <div class="footer-social">
+        <a href="#">ig</a><a href="#">fb</a><a href="#">tw</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="destination.html?id=maldives">Maldives</a></li>
+        <li><a href="destination.html?id=santorini">Santorini</a></li>
+        <li><a href="destination.html?id=kyoto">Kyoto</a></li>
+        <li><a href="destination.html?id=patagonia">Patagonia</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lumière Travel. All rights reserved.</span>
+    <span>Crafted with passion ✦</span>
+  </div>
+</footer>
+
+<a href="contact.html" class="mobile-cta">Book This Trip</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+</div>
+
+<script src="shared.js"></script>
+<script>
+// ─── DESTINATIONS DATABASE ───
+const DESTINATIONS = {
+  maldives: {
+    name: 'Maldives',
+    tag: 'Indian Ocean Paradise',
+    heroImg: 'https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=1800&q=90',
+    description: `The Maldives is arguably the world's most iconic luxury destination — a collection of 1,192 coral islands scattered like emeralds across the Indian Ocean. Here, the sky meets the sea in an infinite horizon of turquoise and sapphire, while overwater villas perch above crystal lagoons teeming with vibrant marine life.\n\nEach island resort is its own private world, reachable only by seaplane or speedboat, ensuring an intimacy that's increasingly rare. Swim alongside manta rays at dawn, watch bioluminescent plankton illuminate night waters from your villa's terrace, and wake to sunrises painted in hues you won't find anywhere else on earth.`,
+    duration: '5–14 nights',
+    price: '$3,200',
+    bestTime: 'Nov – Apr',
+    climate: 'Tropical (28°C)',
+    activities: ['Overwater Villa Stay', 'Snorkelling & Diving', 'Sunset Dolphin Cruise', 'Private Beach Dining', 'Spa & Wellness', 'Island Hopping', 'Whale Shark Swimming', 'Underwater Restaurant'],
+    gallery: [
+      'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900&q=80',
+      'https://images.unsplash.com/photo-1540202404-d0c7fe46a1cd?w=600&q=80',
+      'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80',
+      'https://images.unsplash.com/photo-1551918120-9739cb430c6d?w=600&q=80',
+      'https://images.unsplash.com/photo-1560957123-e8e019c66980?w=600&q=80',
+    ],
+    includes: ['Return flights', 'Seaplane transfers', 'Full board', '5★ villa', 'Snorkelling gear', 'Welcome champagne'],
+    rating: '4.9'
+  },
+  santorini: {
+    name: 'Santorini',
+    tag: 'Greek Island Jewel',
+    heroImg: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1800&q=90',
+    description: `Santorini is where geology becomes poetry. Formed from one of history's most violent volcanic eruptions, this crescent-shaped island looms 300 metres above the caldera, its whitewashed villages cascading down black cliffs to the deep Aegean below.\n\nOia's famous sunsets draw travellers from every corner of the world, and for good reason — the light here is simply otherworldly, bathing the cubic architecture in tones of amber and rose. But the island rewards those who explore beyond the crowds: secluded beaches of volcanic red and black sand, ancient ruins, and some of Greece's finest contemporary cuisine.`,
+    duration: '4–10 nights',
+    price: '$2,100',
+    bestTime: 'May – Oct',
+    climate: 'Mediterranean (25°C)',
+    activities: ['Caldera Sunset Viewing', 'Sailing the Caldera', 'Wine Tasting', 'Fira to Oia Hike', 'Akrotiri Ruins', 'Red Beach Visit', 'Cooking Class', 'Private Yacht Charter'],
+    gallery: [
+      'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=900&q=80',
+      'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=600&q=80',
+      'https://images.unsplash.com/photo-1601581875309-fafbf2d3ed3a?w=600&q=80',
+      'https://images.unsplash.com/photo-1515859005217-8a1f08870f59?w=600&q=80',
+      'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80',
+    ],
+    includes: ['Return flights', 'Cave suite hotel', 'Breakfast daily', 'Caldera boat tour', 'Airport transfers', 'Welcome dinner'],
+    rating: '4.8'
+  },
+  kyoto: {
+    name: 'Kyoto',
+    tag: "Japan's Cultural Soul",
+    heroImg: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1800&q=90',
+    description: `Kyoto was Japan's imperial capital for over a thousand years, and its streets still breathe centuries of tradition. Unlike Tokyo's relentless modernity, Kyoto is a city that has chosen memory — preserving 1,600 Buddhist temples, 400 Shinto shrines, and the most refined culinary culture in the world.\n\nWalk the bamboo groves of Arashiyama at sunrise, meditate in centuries-old Zen gardens, watch a geiko perform the tea ceremony in a private ozashiki, and experience ryokan hospitality that transforms accommodation into art. Kyoto in cherry blossom season or autumn foliage is, quite simply, one of the most beautiful places on earth.`,
+    duration: '6–12 nights',
+    price: '$1,850',
+    bestTime: 'Mar – May, Oct – Nov',
+    climate: 'Temperate (18°C)',
+    activities: ['Arashiyama Bamboo Grove', 'Fushimi Inari Shrine', 'Tea Ceremony', 'Geisha District Evening', 'Zen Garden Meditation', 'Nishiki Market Food Tour', 'Private Temple Access', 'Bullet Train to Osaka'],
+    gallery: [
+      'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=900&q=80',
+      'https://images.unsplash.com/photo-1624253321171-1be53e12f5f4?w=600&q=80',
+      'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=600&q=80',
+      'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80',
+      'https://images.unsplash.com/photo-1557409518-691ebcd96038?w=600&q=80',
+    ],
+    includes: ['Return flights', 'Ryokan accommodation', 'Daily breakfast', 'JR Rail pass', 'Tea ceremony', 'Local guide'],
+    rating: '4.9'
+  },
+  patagonia: {
+    name: 'Patagonia',
+    tag: "Earth's Last Wilderness",
+    heroImg: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1800&q=90',
+    description: `At the southern tip of South America, where the Andes crumble into the sea and the wind howls without interruption from Antarctica, Patagonia offers landscapes so raw and vast they feel primordial. This is the frontier of the world — 1.5 million square kilometres of glaciers, granite towers, fjords, and pampas.\n\nTorres del Paine's granite spires pierce the sky like cathedral buttresses. The Perito Moreno Glacier groans and calves, sending ice-blue towers crashing into Lago Argentino. Condors ride thermals over valleys where guanacos roam. In Patagonia, luxury is solitude, space, and the privilege of witnessing nature at its most unbridled.`,
+    duration: '8–16 nights',
+    price: '$2,800',
+    bestTime: 'Nov – Mar',
+    climate: 'Subpolar (8°C avg)',
+    activities: ['Torres del Paine Trekking', 'Perito Moreno Glacier Walk', 'Fly Fishing', 'Condor Watching', 'Boat Safari on Fjords', 'Estancia Stay', 'Kayaking Glacial Lakes', 'Southern Ice Field'],
+    gallery: [
+      'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=900&q=80',
+      'https://images.unsplash.com/photo-1548013146-72479768bada?w=600&q=80',
+      'https://images.unsplash.com/photo-1508109742266-b5dce640e5be?w=600&q=80',
+      'https://images.unsplash.com/photo-1561553543-e4c7b608b98d?w=600&q=80',
+      'https://images.unsplash.com/photo-1546268060-2592ff93ee24?w=600&q=80',
+    ],
+    includes: ['Return flights', 'Eco-lodge stays', 'All meals', 'Private guide', 'Trekking permits', 'Glacier excursion'],
+    rating: '4.8'
+  },
+  safari: {
+    name: 'Kenya Safari',
+    tag: 'East African Wilderness',
+    heroImg: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1800&q=90',
+    description: `The Maasai Mara is the beating heart of African wildlife — an ocean of golden savannah stretching to Tanzania's Serengeti in an unbroken game corridor hosting the planet's greatest animal spectacle. Kenya's safari offers an intimacy and density of wildlife that nowhere else can match.\n\nDawn game drives reveal lions emerging from the night, leopards draped over acacia branches, and cheetahs scanning the plains from termite mounds. In July and August, the Great Migration sweeps through — two million wildebeest, zebra, and gazelle moving in waves, pursued by predators. Stay in a luxury tented camp and fall asleep to the roar of lions under a cathedral of stars.`,
+    duration: '7–14 nights',
+    price: '$4,500',
+    bestTime: 'Jun – Oct',
+    climate: 'Savannah (25°C)',
+    activities: ['Game Drives (Big Five)', 'Great Migration (seasonal)', 'Hot Air Balloon', 'Maasai Village Visit', 'Bush Dinner', 'Walking Safari', 'Night Safari', 'Sundowner Cocktails'],
+    gallery: [
+      'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=900&q=80',
+      'https://images.unsplash.com/photo-1504173010664-32509107de07?w=600&q=80',
+      'https://images.unsplash.com/photo-1551009175-8a68da93d5f9?w=600&q=80',
+      'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?w=600&q=80',
+      'https://images.unsplash.com/photo-1613048954471-c4aeec4d4f7d?w=600&q=80',
+    ],
+    includes: ['Return flights to Nairobi', 'Luxury tented camp', 'Full board', 'All game drives', 'Expert guide', 'Park fees'],
+    rating: '5.0'
+  },
+  amalfi: {
+    name: 'Amalfi Coast',
+    tag: 'Italian Riviera',
+    heroImg: 'https://images.unsplash.com/photo-1612698093158-e07ac200d44e?w=1800&q=90',
+    description: `The Amalfi Coast is Italy's most dramatic coastline — a 50-kilometre stretch of limestone cliffs plunging into the Tyrrhenian Sea, punctuated by pastel-coloured villages that cling to the rock face as if defying gravity. UNESCO recognised its beauty in 1997, and it has enchanted artists, poets, and lovers for centuries.\n\nPositano tumbles down its cliff in a cascade of terracotta and bougainvillea. Ravello perches 365 metres above the sea, its gardens hosting concerts against a backdrop of infinite blue. Ancient Amalfi hides a Moorish cathedral in its maze of medieval lanes. The food — fresh seafood, limoncello, handmade pasta — is as extraordinary as the scenery.`,
+    duration: '5–10 nights',
+    price: '$1,950',
+    bestTime: 'Apr – Jun, Sep – Oct',
+    climate: 'Mediterranean (22°C)',
+    activities: ['Positano Boat Tour', 'Path of the Gods Hike', 'Limoncello Tasting', 'Ravello Concert', 'Pompeii Day Trip', 'Sea Kayaking', 'Cooking Class', 'Capri Island Trip'],
+    gallery: [
+      'https://images.unsplash.com/photo-1534430480872-3498386e7856?w=900&q=80',
+      'https://images.unsplash.com/photo-1573455494060-c5595004fb6c?w=600&q=80',
+      'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&q=80',
+      'https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?w=600&q=80',
+      'https://images.unsplash.com/photo-1526137244360-2bb5b9e71a57?w=600&q=80',
+    ],
+    includes: ['Return flights', 'Clifftop hotel', 'Breakfast daily', 'Boat tour', 'Airport transfers', 'Wine & Cheese welcome'],
+    rating: '4.7'
+  }
+};
+
+// ─── LOAD DESTINATION ───
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id') || 'maldives';
+const d = DESTINATIONS[id] || DESTINATIONS.maldives;
+
+document.title = `${d.name} — Lumière Travel`;
+
+// Hero
+const heroBg = document.getElementById('heroBg');
+heroBg.style.backgroundImage = `url('${d.heroImg}')`;
+setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+document.getElementById('heroContent').innerHTML = `
+  <div class="dest-hero-tag">${d.tag}</div>
+  <h1 class="dest-hero-title">${d.name}</h1>
+  <p class="dest-hero-sub">${d.description.split('\n')[0].substring(0,120)}…</p>`;
+
+document.getElementById('heroMeta').innerHTML = `
+  <div class="dest-meta-item">
+    <div class="dest-meta-label">From</div>
+    <div class="dest-meta-value">${d.price}<span style="font-size:.8rem;color:rgba(255,255,255,.5)">/person</span></div>
+  </div>
+  <div class="dest-meta-item">
+    <div class="dest-meta-label">Best Time</div>
+    <div class="dest-meta-value" style="font-size:.95rem">${d.bestTime}</div>
+  </div>
+  <div class="dest-meta-item">
+    <div class="dest-meta-label">Duration</div>
+    <div class="dest-meta-value" style="font-size:.95rem">${d.duration}</div>
+  </div>`;
+
+document.getElementById('breadcrumbName').textContent = d.name;
+
+// Main content
+const main = document.getElementById('destMain');
+const paragraphs = d.description.split('\n\n').filter(p=>p.trim());
+const activitiesHTML = d.activities.map(a => `<span class="activity-tag">${a}</span>`).join('');
+const galleryHTML = d.gallery.map((img, i) =>
+  `<img class="gallery-img" src="${img}" alt="Gallery ${i+1}" loading="lazy" data-full="${img}"/>`
+).join('');
+const tilesHTML = `
+  <div class="detail-tile"><div class="detail-tile-icon">🕐</div><div class="detail-tile-label">Duration</div><div class="detail-tile-val">${d.duration}</div></div>
+  <div class="detail-tile"><div class="detail-tile-icon">🌤️</div><div class="detail-tile-label">Best Season</div><div class="detail-tile-val">${d.bestTime}</div></div>
+  <div class="detail-tile"><div class="detail-tile-icon">🌡️</div><div class="detail-tile-label">Climate</div><div class="detail-tile-val">${d.climate}</div></div>
+  <div class="detail-tile"><div class="detail-tile-icon">⭐</div><div class="detail-tile-label">Rating</div><div class="detail-tile-val">${d.rating} / 5.0</div></div>`;
+
+const includesHTML = d.includes.map(i => `<div class="booking-line"><span>✓ ${i}</span></div>`).join('');
+
+main.innerHTML = `
+  <div data-aos="fade-up">
+    <h2 class="dest-section-title">About <em>${d.name}</em></h2>
+    ${paragraphs.map(p => `<p class="dest-body-text">${p}</p>`).join('')}
+  </div>
+  <div class="detail-tiles" data-aos="fade-up">${tilesHTML}</div>
+  <div data-aos="fade-up">
+    <h2 class="dest-section-title" style="margin-bottom:20px">Photo <em>Gallery</em></h2>
+    <div class="gallery-grid">${galleryHTML}</div>
+  </div>
+  <div data-aos="fade-up">
+    <h2 class="dest-section-title" style="margin-bottom:20px">Activities & <em>Experiences</em></h2>
+    <div class="activities-list">${activitiesHTML}</div>
+  </div>`;
+
+// Sidebar
+document.getElementById('destSidebar').innerHTML = `
+  <div class="booking-card" data-aos="fade-left">
+    <div class="booking-card-title">Plan This Trip</div>
+    <div class="booking-price">
+      <div class="booking-price-from">Starting from</div>
+      <div class="booking-price-val">${d.price}</div>
+      <div class="booking-price-unit">per person, inc. flights</div>
+    </div>
+    <div class="booking-fields">
+      <div class="booking-field"><label>Travel Date</label><input type="date"/></div>
+      <div class="booking-field"><label>Travellers</label><select><option>2 Adults</option><option>1 Adult</option><option>2 Adults + 1 Child</option><option>Group</option></select></div>
+      <div class="booking-field"><label>Duration</label><select><option>7 nights</option><option>5 nights</option><option>10 nights</option><option>14 nights</option></select></div>
+    </div>
+    <div class="booking-summary">
+      <div class="booking-line"><span>Base price (2 adults)</span><strong>${d.price} × 2</strong></div>
+      <div class="booking-line"><span>Flights included</span><strong>✓</strong></div>
+      <div class="booking-line"><span>Concierge service</span><strong>Complimentary</strong></div>
+    </div>
+    <a href="contact.html?dest=${id}" class="btn-gold" style="width:100%;display:block;text-align:center;margin-bottom:12px">Book This Trip</a>
+    <p style="font-size:0.72rem;color:var(--text-dim);text-align:center">Free cancellation up to 30 days before</p>
+  </div>
+  <div class="booking-card" data-aos="fade-left" data-aos-delay="100">
+    <div class="booking-card-title" style="font-size:1rem">What's Included</div>
+    <div>${includesHTML}</div>
+  </div>`;
+
+// Related destinations
+const related = Object.entries(DESTINATIONS)
+  .filter(([k]) => k !== id)
+  .slice(0, 3);
+const relGrid = document.getElementById('relatedGrid');
+related.forEach(([k, r]) => {
+  relGrid.innerHTML += `
+    <a href="destination.html?id=${k}" class="related-card" data-aos="fade-up">
+      <img src="${r.gallery[1]||r.heroImg}" alt="${r.name}" loading="lazy"/>
+      <div class="related-card-body">
+        <div class="related-card-name">${r.name}</div>
+        <div class="related-card-price">from ${r.price}</div>
+      </div>
+    </a>`;
+});
+
+// Lightbox
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+document.querySelectorAll('.gallery-img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.dataset.full || img.src;
+    lightbox.classList.add('open');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+</script>
+</body>
+</html>

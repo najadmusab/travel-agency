@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact — Lumière Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ─── CONTACT HERO ─── */
+.contact-hero {
+  height: 50vh; min-height: 400px;
+  position: relative; display: flex; align-items: center; overflow: hidden;
+  padding-top: 80px;
+}
+.contact-hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=1800&q=85');
+  background-size: cover; background-position: center 40%;
+}
+.contact-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(5,8,16,0.9) 0%, rgba(5,8,16,0.6) 100%);
+}
+.contact-hero-content {
+  position: relative; z-index: 2; padding: 0 80px;
+  opacity: 0; animation: fadeUp 1s 0.3s forwards;
+}
+.contact-hero-content .eyebrow { margin-bottom: 12px; }
+.contact-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem); color: #fff; font-weight: 700;
+  line-height: 1.1;
+}
+.contact-hero-title em { font-style: italic; color: var(--gold); }
+
+/* ─── MAIN LAYOUT ─── */
+.contact-section { max-width: 1200px; margin: 0 auto; padding: 100px 60px; }
+.contact-layout { display: grid; grid-template-columns: 1fr 520px; gap: 80px; align-items: start; }
+
+/* ─── INFO SIDE ─── */
+.contact-info {}
+.contact-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--text-dim); line-height: 1.9;
+  font-weight: 300; margin-bottom: 50px;
+}
+.contact-methods { display: flex; flex-direction: column; gap: 24px; margin-bottom: 50px; }
+.contact-method {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 24px; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--card-bg);
+  transition: all 0.3s;
+}
+.contact-method:hover { border-color: var(--gold-dim); transform: translateX(4px); }
+.contact-method-icon {
+  width: 44px; height: 44px; min-width: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: #000;
+}
+.contact-method-label {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); font-family: 'Jost', sans-serif; margin-bottom: 4px;
+}
+.contact-method-val { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+.contact-method-sub { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
+
+/* Offices */
+.offices-title {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem;
+  color: var(--text); margin-bottom: 20px;
+}
+.offices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.office-card {
+  padding: 20px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--card-bg); transition: border-color 0.3s;
+}
+.office-card:hover { border-color: var(--gold-dim); }
+.office-city {
+  font-family: 'Playfair Display', serif; font-size: 1rem;
+  color: var(--gold); margin-bottom: 6px;
+}
+.office-addr { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+
+/* ─── FORM SIDE ─── */
+.contact-form-wrap {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 20px; padding: 48px 44px;
+  box-shadow: 0 30px 80px var(--shadow);
+  position: sticky; top: 100px;
+}
+.form-title {
+  font-family: 'Playfair Display', serif; font-size: 1.6rem;
+  color: var(--text); margin-bottom: 8px;
+}
+.form-title em { font-style: italic; color: var(--gold); }
+.form-subtitle {
+  font-size: 0.82rem; color: var(--text-dim); margin-bottom: 32px; line-height: 1.5;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px; font-family: 'Jost', sans-serif;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 13px 16px;
+  background: var(--input-bg); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text);
+  font-family: 'Jost', sans-serif; font-size: 0.9rem;
+  outline: none; transition: all 0.3s; resize: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold); background: var(--card-bg);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+.form-group textarea { min-height: 120px; }
+.form-budget {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 20px;
+}
+.budget-opt { position: relative; }
+.budget-opt input { position: absolute; opacity: 0; width: 0; height: 0; }
+.budget-opt label {
+  display: block; padding: 10px 6px; text-align: center;
+  border: 1px solid var(--border); border-radius: 8px;
+  font-size: 0.7rem; color: var(--text-dim); cursor: pointer;
+  transition: all 0.3s; letter-spacing: 0; text-transform: none;
+  font-family: 'Jost', sans-serif;
+}
+.budget-opt input:checked + label {
+  border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08);
+}
+.budget-opt label:hover { border-color: var(--gold-dim); color: var(--text); }
+.form-check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 24px; }
+.form-check input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px;
+  accent-color: var(--gold); margin-top: 2px; cursor: pointer; }
+.form-check label {
+  font-size: 0.78rem; color: var(--text-dim); line-height: 1.5;
+  cursor: pointer; letter-spacing: 0; text-transform: none;
+  font-family: 'Jost', sans-serif;
+}
+.form-success {
+  display: none; text-align: center; padding: 40px 20px;
+}
+.form-success-icon { font-size: 3rem; margin-bottom: 16px; }
+.form-success h3 {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem;
+  color: var(--text); margin-bottom: 8px;
+}
+.form-success p { font-size: 0.9rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ─── FAQs ─── */
+.faq-section { padding: 80px 60px; background: var(--section-alt); }
+.faq-list { max-width: 800px; margin: 50px auto 0; }
+.faq-item {
+  border-bottom: 1px solid var(--border); overflow: hidden;
+}
+.faq-q {
+  width: 100%; background: none; border: none; color: var(--text);
+  text-align: left; padding: 22px 0; cursor: pointer;
+  font-family: 'Playfair Display', serif; font-size: 1.05rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  transition: color 0.3s;
+}
+.faq-q:hover { color: var(--gold); }
+.faq-q-icon { color: var(--gold); font-size: 1.2rem; transition: transform 0.35s; flex-shrink: 0; }
+.faq-item.open .faq-q-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(.25,.46,.45,.94), padding 0.4s;
+  font-size: 0.9rem; color: var(--text-dim); line-height: 1.7;
+  padding: 0;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+
+@media (max-width: 1024px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-form-wrap { position: static; }
+}
+@media (max-width: 768px) {
+  .contact-hero-content { padding: 0 20px; }
+  .contact-section { padding: 60px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form-wrap { padding: 28px 20px; }
+  .offices-grid { grid-template-columns: 1fr; }
+  .faq-section { padding: 60px 20px; }
+  .form-budget { grid-template-columns: repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav class="navbar scrolled" id="navbar">
+  <a href="index.html" class="nav-logo">Lumière</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#destinations">Destinations</a></li>
+    <li><a href="index.html#experiences">Experiences</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle"><span class="theme-icon">☀️</span></button>
+    <a href="contact.html" class="btn-gold-sm">Book Now</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div class="contact-hero-bg"></div>
+  <div class="contact-hero-overlay"></div>
+  <div class="contact-hero-content">
+    <div class="eyebrow">Let's Create Something Beautiful</div>
+    <h1 class="contact-hero-title">Plan Your<br/><em>Dream</em> Journey</h1>
+  </div>
+</section>
+
+<!-- MAIN -->
+<section class="contact-section">
+  <div class="contact-layout">
+
+    <!-- INFO -->
+    <div class="contact-info" data-aos="fade-right">
+      <div class="eyebrow">Get in Touch</div>
+      <h2 class="section-title" style="margin-bottom:24px">Talk to a<br/><em>Travel Concierge</em></h2>
+      <p class="contact-intro">Our specialists are passionate travellers who have personally visited the destinations they recommend. There are no scripts here — just an honest conversation about your dream trip. Tell us anything. We'll take it from there.</p>
+
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="contact-method-icon">📞</div>
+          <div>
+            <div class="contact-method-label">Phone</div>
+            <a href="tel:+919526226011" class="contact-method-val">+91-9526226011</a>
+            <div class="contact-method-sub">Mon–Fri 9am–7pm CET · Sat 10am–4pm</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-method-icon">✉️</div>
+          <div>
+            <div class="contact-method-label">Email</div>
+            <a href="mailto:najadmusab@gmail.com" class="contact-method-val">
+  najadmusab@gmail.com
+</a>
+            <div class="contact-method-sub">Response within 4 hours during business hours</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="contact-method-icon">💬</div>
+          <div>
+            <div class="contact-method-label">WhatsApp</div>
+            <div class="contact-method-val">+91-9417145296</div>
+            <div class="contact-method-sub">Available for existing clients 24/7</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="offices-title">Our Offices</div>
+      <div class="offices-grid">
+        <div class="office-card">
+          <div class="office-city">Kochi</div>
+          <div class="office-addr">14 Rue du Bac<br/>75007 Kochi, Ernakkulam</div>
+        </div>
+        <div class="office-card">
+          <div class="office-city">Malappuram</div>
+          <div class="office-addr">kunnummal Square<br/>kottapadi, SW1W 8ED</div>
+        </div>
+        <div class="office-card">
+          <div class="office-city">perinthalmanna</div>
+          <div class="office-addr">Madison Avenue<br/>palakkad road, NY 10022</div>
+        </div>
+        <div class="office-card">
+          <div class="office-city">Dubai</div>
+          <div class="office-addr">DIFC Gate Village<br/>Building 4, Dubai, UAE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div data-aos="fade-left">
+      <div class="contact-form-wrap">
+        <div id="formContent">
+          <h2 class="form-title">Tell Us About<br/>Your <em>Dream Trip</em></h2>
+          <p class="form-subtitle">Complete the form and a specialist will reach out within 4 hours to begin crafting your journey.</p>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" id="firstName" required placeholder="Isabelle"/>
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" id="lastName" required placeholder="Laurent"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="email" required placeholder="you@email.com"/>
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="+1 555 000 0000"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Destination(s) of Interest</label>
+              <input type="text" id="destination" placeholder="Maldives, Japan, Patagonia…"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Travel Date</label>
+                <input type="month"/>
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <select>
+                  <option value="">Select…</option>
+                  <option>3–5 nights</option>
+                  <option>1 week</option>
+                  <option>2 weeks</option>
+                  <option>3+ weeks</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Number of Travellers</label>
+              <select>
+                <option>Solo</option>
+                <option selected>2 Adults (Couple)</option>
+                <option>Family with children</option>
+                <option>Group (5–10)</option>
+                <option>Large group (10+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Approximate Budget (per person)</label>
+              <div class="form-budget">
+                <div class="budget-opt"><input type="radio" name="budget" id="b1" value="under3k"/><label for="b1">Under $3,000</label></div>
+                <div class="budget-opt"><input type="radio" name="budget" id="b2" value="3-6k" checked/><label for="b2">$3,000–6,000</label></div>
+                <div class="budget-opt"><input type="radio" name="budget" id="b3" value="6-12k"/><label for="b3">$6,000–12,000</label></div>
+                <div class="budget-opt"><input type="radio" name="budget" id="b4" value="12-25k"/><label for="b4">$12,000–25,000</label></div>
+                <div class="budget-opt"><input type="radio" name="budget" id="b5" value="25k+"/><label for="b5">$25,000+</label></div>
+                <div class="budget-opt"><input type="radio" name="budget" id="b6" value="open"/><label for="b6">Open</label></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tell Us Your Dream</label>
+              <textarea placeholder="Describe your ideal trip — activities, style, special occasions, anything that matters to you…" id="message"></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="consent" required/>
+              <label for="consent">I agree to be contacted by Lumière Travel about my enquiry. I can opt out at any time. View our <a href="#" style="color:var(--gold)">Privacy Policy</a>.</label>
+            </div>
+            <button type="submit" class="btn-gold" style="width:100%">Send My Enquiry →</button>
+          </form>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✈️</div>
+          <h3>Your journey begins now.</h3>
+          <p>Thank you for reaching out. A Lumière specialist will contact you within 4 hours to start crafting your perfect journey.<br/><br/>In the meantime, explore our destinations for inspiration.</p>
+          <a href="index.html#destinations" class="btn-gold" style="display:inline-block;margin-top:24px">Explore Destinations</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section class="faq-section">
+  <div style="text-align:center">
+    <div class="eyebrow" data-aos="fade-up" style="justify-content:center">Common Questions</div>
+    <h2 class="section-title" data-aos="fade-up" data-aos-delay="100" style="text-align:center">Frequently<br/><em>Asked Questions</em></h2>
+  </div>
+  <div class="faq-list" data-aos="fade-up" data-aos-delay="200">
+    <div class="faq-item">
+      <button class="faq-q">How is Lumière different from booking online? <span class="faq-q-icon">+</span></button>
+      <div class="faq-a">Every Lumière itinerary is built by a specialist who has personally visited your destination. We access properties, experiences, and access that are simply not bookable online — from private villa networks to after-hours museum access to personal introductions to local experts.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What is the minimum budget for a Lumière journey? <span class="faq-q-icon">+</span></button>
+      <div class="faq-a">Our services start at $2,500 per person for shorter journeys. Most of our clients travel with budgets of $5,000–$15,000 per person. We work across a wide range of price points but always focus on delivering exceptional value for what you spend.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you charge a service fee? <span class="faq-q-icon">+</span></button>
+      <div class="faq-a">We charge a planning fee of 50rs per itinerary, fully credited against your booking. This covers the time our specialists invest in researching and designing your journey. There are no hidden charges — everything is transparent from day one.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What is your cancellation policy? <span class="faq-q-icon">+</span></button>
+      <div class="faq-a">We offer full cancellation with refund up to 30 days before departure. Between 30 and 14 days, a 25% cancellation fee applies. We strongly recommend travel insurance for all journeys, and can recommend our preferred providers.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can you arrange a last-minute trip? <span class="faq-q-icon">+</span></button>
+      <div class="faq-a">Absolutely. We have arranged extraordinary journeys with as little as 72 hours' notice, using our extensive network of preferred partners. A premium applies for last-minute bookings, but we'll always try to make the impossible happen.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do you handle emergencies during travel? <span class="faq-q-icon">+</span></button>
+      <div class="faq-a">Every Lumière client has access to our 24/7 emergency line — a real person, not a chatbot. We maintain relationships with local fixers and partners worldwide, and our team can handle everything from missed flights to medical emergencies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Lumière</div>
+      <p class="footer-desc">Crafting extraordinary journeys for discerning travellers since 2009.</p>
+      <div class="footer-social"><a href="#">ig</a><a href="#">fb</a><a href="#">tw</a></div>
+    </div>
+    <div class="footer-col"><h4>Destinations</h4><ul>
+      <li><a href="destination.html?id=maldives">Maldives</a></li>
+      <li><a href="destination.html?id=santorini">Santorini</a></li>
+      <li><a href="destination.html?id=kyoto">Kyoto</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Support</h4><ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Lumière Travel. All rights reserved.</span>
+    <span>Crafted with passion </span>
+  </div>
+</footer>
+
+<a href="tel:+33142864722" class="mobile-cta">📞 Call a Specialist</a>
+
+<script src="shared.js"></script>
+<script>
+// Pre-fill destination from URL
+const params = new URLSearchParams(window.location.search);
+const dest = params.get('dest');
+if (dest) {
+  const destInput = document.getElementById('destination');
+  if (destInput) {
+    const names = {
+      maldives:'Maldives', santorini:'Santorini, Greece', kyoto:'Kyoto, Japan',
+      patagonia:'Patagonia, South America', safari:'Kenya Safari', amalfi:'Amalfi Coast, Italy'
+    };
+    destInput.value = names[dest] || dest;
+  }
+}
+//foarm
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Get all form fields
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.querySelector('input[type="tel"]').value.trim();
+  const destination = document.getElementById('destination').value.trim();
+  const travelDate = document.querySelector('input[type="month"]').value.trim();
+  const duration = document.querySelector('select').value.trim();
+  const travellers = document.querySelectorAll('select')[1].value.trim(); // second select for number of travellers
+  const message = document.getElementById('message').value.trim();
+  const budget = document.querySelector('input[name="budget"]:checked')?.value || 'Not specified';
+
+  // Build professional & friendly WhatsApp message
+  const text = `
+🎉 *Congratulations!* You have a new travel enquiry! 🎉
+
+Hello Team,
+
+We just received a new travel enquiry and here's the details:
+
+1️⃣ *Traveler Name:* ${firstName} ${lastName}
+2️⃣ *Email:* ${email}
+3️⃣ *Phone:* ${phone}
+
+🌍 *Destination(s) of Interest:* ${destination || 'Not specified'}
+🗓 *Preferred Travel Date:* ${travelDate || 'Not specified'}
+⏳ *Duration of Trip:* ${duration || 'Not specified'}
+👥 *Number of Travellers:* ${travellers || 'Not specified'}
+💰 *Budget per Person:* ${budget}
+
+✈️ *Message from Traveler:*
+${message || 'No additional message provided'}
+
+---
+
+We recommend reviewing this enquiry promptly to provide a premium experience. 
+Make sure to greet the traveler warmly and offer personalized suggestions. 
+
+Thank you for staying proactive and ensuring every traveler feels special! 
+Let's make their journey unforgettable! 🌟
+
+Best Regards,
+*Your Travel Concierge Team*
+`;
+
+  const phoneNumber = "919417145296"; // Your WhatsApp number
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+
+  // Open WhatsApp chat in a new tab
+  window.open(url, '_blank');
+
+  // Show success confirmation on the website
+  document.getElementById('formContent').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
